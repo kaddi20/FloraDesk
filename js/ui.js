@@ -1,5 +1,5 @@
 const cards=document.querySelector("#cards");
-const vide=document.querySelector("#vide");
+
 
 export function afficherCards(plantes){
 
