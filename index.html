@@ -55,8 +55,18 @@
                     <option value="Meknes">
                 </datalist>
                 <button id="btn-meteo" class="bg-green-800 text-white px-3 py-2 rounded-xl">Consulter</button>
-                <p id="erreur-meteo"></p>
             </div>
+                <p id="charger-meteo" class="hidden text-green-700"></p>
+                <p id="erreur-meteo" class="text-red-600"></p>
+
+                <div id="result-meteo" class="hidden flex flex-wrap gap-4 p-4">
+                    <p>Ville : <span id="nom-ville"></span></p>
+                    <p>Température : <span id="temperature"></span> °C</p>
+                    <p>Vent: <span id="vent"></span> Km/h</p>
+                    <p>Pluie: <span id="pluie"></span> mm</p>
+
+                </div>
+
         </section>
 
         <section class="space-y-6">
