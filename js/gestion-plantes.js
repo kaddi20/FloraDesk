@@ -10,20 +10,28 @@ const image= document.querySelector("#image");
 
 const btnAjoute=document.querySelector("#btn-ajoute");
 const btnAnnuler=document.querySelector("#btn-annuler")
+const cards=document.querySelector("#cards");
+const btnConfirme=document.querySelector("#btn-confirme");
+let idModifier = null;
 
-form.classList.add("fixed", "top-1/2", "left-1/2", "-translate-x-1/2", "-translate-y-1/2", "z-50", "w-11/12",);
 btnAjoute.addEventListener("click",function(){
+    form.reset();
+    idModifier=null
     form.classList.remove("hidden");
 });
 
 btnAnnuler.addEventListener("click",function(){
     form.classList.add("hidden")
+     form.reset();
+    idModifier=null;
 });
 
 
 //regex
 const regexNom=/^[a-zA-ZÀ-ÿ\s]+$/;
 const regexImage=/^https?:\/\/.+/;
+const regexPrice=/^\d+(\.\d{1,2})?$/;
+const regexQuantity=/^\d+$/;
 
 function validationForm(){
     if(nom.value.trim()===""){
@@ -51,9 +59,15 @@ function validationForm(){
     if(Number(quantity.value)<0 || quantity.value===""){
         alert("La quantité doit etre positive !")
         return false;
+    }if(!regexQuantity.test(quantity.value.trim())){
+        alert("Quantité invalide");
+        return false;
     }
     if(prix.value==="" || Number(prix.value)<0){
         alert("Le prix est obligatoire et doit etre positive!")
+        return false;
+    }if(!regexPrice.test(prix.value.trim())){
+        alert("Prix invalide");
         return false;
     }
     if(watering.value.trim()===""){
@@ -73,24 +87,67 @@ function validationForm(){
 
 //ajouter une plante
 export function ajoutePlante(plantes,actualiser){
+
+    cards.addEventListener("click", (e)=>{
+        const btn=e.target.closest(".modifier");
+        if(btn){
+            modifierPlante(plantes,btn.dataset.id);
+        }
+    });
+
     form.addEventListener("submit",function(e){
         e.preventDefault();
         if(!validationForm()) return;
+        if(idModifier!==null){
+            saveMofication(plantes);
+        }
+        else{
+            plantes.push({
 
-        const newPlant={
-            id:Date.now(),
-            name:nom.value,
-            scientificName:scientificName.value,
-            category:category.value,
-            quantity:Number(quantity.value),
-            price:Number(prix.value),
-            watering:watering.value,
-            image:image.value
-        };
+                id:Date.now(),
+                name:nom.value,
+                scientificName:scientificName.value,
+                category:category.value,
+                exposition: exposition.value,
+                quantity:Number(quantity.value),
+                price:Number(prix.value),
+                watering:watering.value,
+                image:image.value
+             })
+        }
 
-        plantes.push(newPlant);
         actualiser();
         form.reset();
+        idModifier=null;
         form.classList.add("hidden");
     });
+}
+
+function modifierPlante(plantes,id){
+    const plante=plantes.find(p=>p.id==id);
+    if(plante){
+        nom.value=plante.name;
+        scientificName.value=plante.scientificName;
+        category.value=plante.category;
+        exposition.value=plante.exposition;
+        quantity.value=plante.quantity;
+        prix.value=plante.price;
+        watering.value=plante.watering;
+        image.value=plante.image;
+        idModifier=id;
+        form.classList.remove("hidden");
+    }
+}
+function saveMofication(plantes){
+    const plante=plantes.find(p=>p.id==idModifier);
+    if(plante){
+        plante.name=nom.value.trim();
+        plante.scientificName=scientificName.value.trim();
+        plante.category=category.value;
+        plante.exposition=exposition.value;
+        plante.quantity=Number(quantity.value);
+        plante.price=Number(prix.value);
+        plante.watering=watering.value;
+        plante.image=image.value;
+    }
 }
