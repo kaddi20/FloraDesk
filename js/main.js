@@ -1,6 +1,7 @@
 import { chargerPlant } from "./plants-api.js";
 import { afficherCards } from "./ui.js";
 import { ajoutePlante } from "./gestion-plantes.js";
+import { calculeKpi } from "./kpi.js";
 
 const loading=document.querySelector("#charger");
 const erreur=document.querySelector("#erreur");
@@ -17,6 +18,7 @@ function actualiser(){
 
     afficherCards(plantesPage);
     affichePagination();
+    calculeKpi(plantes);
 }
 
 async function demarrerApl() {
