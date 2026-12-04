@@ -20,8 +20,8 @@ export function afficherCards(plantes){
     <p class="text-xs text-gray-700">Quantité: ${plant.quantity}</p>
     <p class="font-bold text-2xl"> ${plant.price} DH</p>
     <div class="flex gap-2 mt-4">
-    <button data-id="${plant.id}" class="modifier bg-blue-600 text-white px-4 py-2 rounded-lg">Modifier</button>
-    <button data-id="${plant.id}" class="supprimer bg-red-600 text-white px-4 py-2 rounded-lg">Supprimer</button>
+    <button data-id="${plant.id}" class="modifier bg-green-600 text-white px-4 py-2 rounded-lg">Modifier</button>
+    <button data-id="${plant.id}" class="supprimer bg-gray-400 text-white px-4 py-2 rounded-lg">Supprimer</button>
     </div>
     </div>
     `;

@@ -89,9 +89,20 @@ function validationForm(){
 export function ajoutePlante(plantes,actualiser){
 
     cards.addEventListener("click", (e)=>{
-        const btn=e.target.closest(".modifier");
-        if(btn){
-            modifierPlante(plantes,btn.dataset.id);
+        const btnModifier=e.target.closest(".modifier");
+        const btnSupprimer=e.target.closest(".supprimer");
+
+        if(btnModifier){
+            modifierPlante(plantes,btnModifier.dataset.id);
+        }
+
+        if(btnSupprimer){
+            if(confirm("supprimer?")){
+                const newPlant=plantes.filter(p=>p.id !=btnSupprimer.dataset.id);
+                plantes.length =0;
+                plantes.push(...newPlant);
+                actualiser();
+            }
         }
     });
 
@@ -151,3 +162,4 @@ function saveMofication(plantes){
         plante.image=image.value;
     }
 }
+
