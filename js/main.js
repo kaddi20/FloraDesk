@@ -2,7 +2,7 @@ import { chargerPlant } from "./plants-api.js";
 import { afficherCards } from "./ui.js";
 import { ajoutePlante } from "./gestion-plantes.js";
 import { calculeKpi } from "./kpi.js";
-import { getCityCoordinate,getWeather } from "./meteo.js";
+import { chercherVille,getWeather } from "./meteo.js";
 
 const loading=document.querySelector("#charger");
 const erreur=document.querySelector("#erreur");
@@ -13,6 +13,7 @@ const btnMeteo=document.querySelector("#btn-meteo");
 const chargerMeteo=document.querySelector("#charger-meteo");
 const erreurMeteo=document.querySelector("#erreur-meteo");
 const resultatMeteo=document.querySelector("#result-meteo");
+const conseil=document.querySelector("#conseil")
 
 let plantes=[];
 let pageAct=1;
@@ -73,28 +74,47 @@ pagination.addEventListener("click",function(e){
 btnMeteo.addEventListener("click",async function () {
     const city= ville.value.trim();
     erreurMeteo.textContent=""
+    erreurMeteo.classList.add("hidden");
+
     resultatMeteo.classList.add("hidden");
     if(city===""){
         erreurMeteo.textContent="choisir une ville";
+        erreurMeteo.classList.remove("hidden");
         return;
     
     }
     chargerMeteo.textContent="chargement...";
     chargerMeteo.classList.remove("hidden");
     try{
-        const villeData =await getCityCoordinate(city);
+        const villeData =await chercherVille(city);
         const meteo=await getWeather(villeData.latitude,villeData.longitude);
 
         document.querySelector("#nom-ville").textContent=villeData.name;
         document.querySelector("#temperature").textContent=meteo.temperature_2m;
         document.querySelector("#vent").textContent=meteo.wind_speed_10m;
         document.querySelector("#pluie").textContent=meteo.precipitation;
+
+        let conseil="Arrosage habituel";
+        if(meteo.temperature_2m>=30){
+            conseil="Forte chaleur:augmenter l'arrosage";
+        }else if(meteo.temperature_2m<=2){
+            conseil="Risque de gel:protéger les planes"
+        }
+        else if(meteo.wind_speed_10m>=40){
+            conseil="Vent fort:protéger les plantes fragiles"
+        }else if(meteo.precipitation>0){
+            conseil="Pluie:réduire l'arrosage";
+        }
+        document.querySelector("#conseil").textContent=conseil;
         resultatMeteo.classList.remove("hidden");
         
-    }catch{
+    }catch(error){
         erreurMeteo.textContent="Erreur lors du chargement de la méteo";
+        erreurMeteo.classList.remove("hidden");
+    }finally{
+        chargerMeteo.classList.add("hidden");
+
     }
-    chargerMeteo.classList.add("hidden");
     
 })
 
