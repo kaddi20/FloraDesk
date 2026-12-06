@@ -39,6 +39,8 @@ function actualiser(){
     afficherCards(plantesPage);
     affichePagination(resultat.length);
     calculeKpi(plantes);
+
+    localStorage.setItem("plant",JSON.stringify(plantes));
 }
 
 recherche.addEventListener("input",function(){
@@ -58,8 +60,14 @@ async function demarrerApl() {
     loading.classList.remove("hidden");
     erreur.classList.add("hidden")
     try{
-        const data =await chargerPlant();
+        const sauvgarderPlantes=localStorage.getItem("plant");
+        if(sauvgarderPlantes!==null){
+            plantes=JSON.parse(sauvgarderPlantes);
+        }
+        else{
+            const data =await chargerPlant();
         plantes=data.plants;
+        }
 
         actualiser();
         ajoutePlante(plantes,actualiser);
@@ -119,18 +127,18 @@ btnMeteo.addEventListener("click",async function () {
         document.querySelector("#vent").textContent=meteo.wind_speed_10m;
         document.querySelector("#pluie").textContent=meteo.precipitation;
 
-        let conseil="Arrosage habituel";
+        let conseilMeteo="Arrosage habituel";
         if(meteo.temperature_2m>=30){
-            conseil="Forte chaleur:augmenter l'arrosage";
+            conseilMeteo="Forte chaleur:augmenter l'arrosage";
         }else if(meteo.temperature_2m<=2){
-            conseil="Risque de gel:protéger les planes"
+            conseilMeteo="Risque de gel:protéger les plantes"
         }
         else if(meteo.wind_speed_10m>=40){
-            conseil="Vent fort:protéger les plantes fragiles"
+            conseilMeteo="Vent fort:protéger les plantes fragiles"
         }else if(meteo.precipitation>0){
-            conseil="Pluie:réduire l'arrosage";
+            conseilMeteo="Pluie:réduire l'arrosage";
         }
-        document.querySelector("#conseil").textContent=conseil;
+        conseil.textContent=conseilMeteo;
         resultatMeteo.classList.remove("hidden");
         
     }catch(error){
