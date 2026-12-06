@@ -3,7 +3,7 @@ import { afficherCards } from "./ui.js";
 import { ajoutePlante } from "./gestion-plantes.js";
 import { calculeKpi } from "./kpi.js";
 import { chercherVille,getWeather } from "./meteo.js";
-import { search} from "./filtres.js";
+import { search,filterPlants} from "./filtres.js";
 
 const loading=document.querySelector("#charger");
 const erreur=document.querySelector("#erreur");
@@ -17,6 +17,7 @@ const resultatMeteo=document.querySelector("#result-meteo");
 const conseil=document.querySelector("#conseil")
 
 const recherche=document.querySelector("#recherche");
+const categorie=document.querySelector("#categorie");
 
 
 let plantes=[];
@@ -26,17 +27,23 @@ let pageParPage=12;
 function actualiser(){
     let resultat=[...plantes];
     resultat=search(resultat,recherche.value);
+    resultat=filterPlants(resultat,categorie.value);
 
     const debut =(pageAct-1)*pageParPage;
     const fin =debut+pageParPage;
     const plantesPage=resultat.slice(debut,fin);
-    
+
 
     afficherCards(plantesPage);
     affichePagination(resultat.length);
     calculeKpi(plantes);
 }
+
 recherche.addEventListener("input",function(){
+    pageAct=1;
+    actualiser();
+})
+categorie.addEventListener("change",function(){
     pageAct=1;
     actualiser();
 })
