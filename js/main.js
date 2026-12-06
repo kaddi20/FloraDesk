@@ -3,6 +3,7 @@ import { afficherCards } from "./ui.js";
 import { ajoutePlante } from "./gestion-plantes.js";
 import { calculeKpi } from "./kpi.js";
 import { chercherVille,getWeather } from "./meteo.js";
+import { search} from "./filtres.js";
 
 const loading=document.querySelector("#charger");
 const erreur=document.querySelector("#erreur");
@@ -15,19 +16,30 @@ const erreurMeteo=document.querySelector("#erreur-meteo");
 const resultatMeteo=document.querySelector("#result-meteo");
 const conseil=document.querySelector("#conseil")
 
+const recherche=document.querySelector("#recherche");
+
+
 let plantes=[];
 let pageAct=1;
 let pageParPage=12;
 
 function actualiser(){
+    let resultat=[...plantes];
+    resultat=search(resultat,recherche.value);
+
     const debut =(pageAct-1)*pageParPage;
     const fin =debut+pageParPage;
-    const plantesPage=plantes.slice(debut,fin);
+    const plantesPage=resultat.slice(debut,fin);
+    
 
     afficherCards(plantesPage);
-    affichePagination();
+    affichePagination(resultat.length);
     calculeKpi(plantes);
 }
+recherche.addEventListener("input",function(){
+    pageAct=1;
+    actualiser();
+})
 
 async function demarrerApl() {
     loading.classList.remove("hidden");
@@ -49,8 +61,8 @@ async function demarrerApl() {
 }
 demarrerApl()
 
-function affichePagination(){
-    const totalPage=Math.ceil(plantes.length/pageParPage);
+function affichePagination(total){
+    const totalPage=Math.ceil(total/pageParPage);
     pagination.innerHTML="";
     for(let i=1;i<=totalPage;i++){
         let color="bg-gray-500";
