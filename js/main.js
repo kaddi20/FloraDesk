@@ -20,6 +20,7 @@ const recherche=document.querySelector("#recherche");
 const categorie=document.querySelector("#categorie");
 const tri=document.querySelector("#tri");
 
+const messageSearch=document.querySelector("#err-search");
 
 let plantes=[];
 let pageAct=1;
@@ -35,6 +36,12 @@ function actualiser(){
     const fin =debut+pageParPage;
     const plantesPage=resultat.slice(debut,fin);
 
+    if(resultat.length===0){
+        messageSearch.classList.remove("hidden");
+    }
+    else{
+        messageSearch.classList.add("hidden");
+    }
 
     afficherCards(plantesPage);
     affichePagination(resultat.length);
@@ -142,7 +149,7 @@ btnMeteo.addEventListener("click",async function () {
         resultatMeteo.classList.remove("hidden");
         
     }catch(error){
-        erreurMeteo.textContent="Erreur lors du chargement de la méteo";
+        erreurMeteo.textContent=error.message;
         erreurMeteo.classList.remove("hidden");
     }finally{
         chargerMeteo.classList.add("hidden");
