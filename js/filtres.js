@@ -4,10 +4,14 @@ export function search(plant,mot){
         p.name.toLowerCase().includes(mot)||p.scientificName.toLowerCase().includes(mot))
 }
 
+//filtre
 export function filterPlants(plant,categorie){
-    return plant.filter(p=>categorie==="tout"||p.category===categorie)
+    if(categorie==="tout"){
+        return plant;
+    }
+    return plant.filter(p=>p.category===categorie)
 }
-
+//tri
 export function trier(plant,choix){
     if(choix==="nom-az"){
         plant.sort((a,b)=>a.name.localeCompare(b.name));
